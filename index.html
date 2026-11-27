@@ -6,9 +6,12 @@
   <title>Yaman Solar Enerji | Güneş Enerjisi Sistemleri, Montaj ve Kurulum</title>
   <meta name="description" content="Yaman Solar Enerji ile villa, bağ evi, karavan, tekne, tarımsal sulama ve araç şarj istasyonu için anahtar teslim güneş enerjisi montaj ve kurulum çözümleri." />
   <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="preload" as="image" href="assets/images/slide-1-villa.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/logo-dark-bg.png" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -81,9 +84,8 @@
     <div class="main-nav-bar">
       <div class="container nav-inner">
         <a href="#anasayfa" class="brand" aria-label="Yaman Solar Enerji Anasayfa">
-          <span class="brand-logo-wrap">
-            <img src="assets/images/logo.png" alt="Yaman Solar Enerji" class="brand-logo-img" />
-          </span>
+          <img src="assets/images/logo-dark-bg.png" alt="Yaman Solar Enerji" class="brand-logo-img logo-for-dark" width="92" height="54" decoding="async" />
+          <img src="assets/images/logo.png" alt="Yaman Solar Enerji" class="brand-logo-img logo-for-light" width="92" height="54" decoding="async" />
         </a>
 
         <!-- En Üst Orta Kısım: Kategoriler -->
@@ -187,7 +189,7 @@
 
       <!-- SLIDE 1: Villa Çatısında Net ve Kaliteli Güneş Panelleri + Uyumlu Görsel Kartlar -->
       <article class="slide slide-villa active" data-slide="0">
-        <img src="assets/images/slide-1-villa.jpg" alt="Modern villa çatısında yüksek verimli monokristal güneş panelleri" class="slide-bg" />
+        <img src="assets/images/slide-1-villa.jpg" alt="Modern villa çatısında yüksek verimli monokristal güneş panelleri" class="slide-bg" fetchpriority="high" decoding="async" />
         <div class="slide-scrim"></div>
         <div class="container slide-inner">
           <div class="slide-content">
@@ -221,7 +223,7 @@
 
       <!-- SLIDE 2: Güneş Enerjisi Sistemi Montaj & Kurulum Hizmetleri -->
       <article class="slide" data-slide="1">
-        <img src="assets/images/slide-2-montaj.jpg" alt="Profesyonel teknik ekip tarafından güneş enerjisi sistemi montaj ve kurulumu" class="slide-bg" />
+        <img src="assets/images/slide-2-montaj.jpg" alt="Profesyonel teknik ekip tarafından güneş enerjisi sistemi montaj ve kurulumu" class="slide-bg" loading="lazy" decoding="async" />
         <div class="slide-scrim"></div>
         <div class="container slide-inner">
           <div class="slide-content">
@@ -272,7 +274,7 @@
 
       <!-- SLIDE 3: Villa, Bağ Evi, Karavan, Tekne, Tarımsal Sulama & Araç Şarj İstasyonu -->
       <article class="slide slide-solutions" data-slide="2">
-        <img src="assets/images/slide-3-ev-carport.jpg" alt="Solar otopark ve elektrikli araç şarj istasyonu güneş enerjisi çözümleri" class="slide-bg" />
+        <img src="assets/images/slide-3-ev-carport.jpg" alt="Solar otopark ve elektrikli araç şarj istasyonu güneş enerjisi çözümleri" class="slide-bg" loading="lazy" decoding="async" />
         <div class="slide-scrim"></div>
         <div class="container slide-inner">
           <div class="slide-content-wide">
@@ -1095,9 +1097,7 @@
       <div class="footer-grid">
         <div>
           <a href="#anasayfa" class="brand" aria-label="Yaman Solar Enerji">
-            <span class="brand-logo-wrap">
-              <img src="assets/images/logo.png" alt="Yaman Solar Enerji" class="brand-logo-img" />
-            </span>
+            <img src="assets/images/logo-dark-bg.png" alt="Yaman Solar Enerji" class="footer-logo-img" width="102" height="60" loading="lazy" decoding="async" />
           </a>
           <p class="footer-desc">Villa, bağ evi, karavan, tekne, tarımsal sulama ve elektrikli araç şarj istasyonları için yüksek verimli, anahtar teslim güneş enerjisi çözümleri.</p>
           <div class="footer-social">
@@ -1183,6 +1183,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
