@@ -1239,6 +1239,10 @@ ol {
   animation: slideProgress 6.5s linear forwards;
 }
 
+.slider-tab.active .slider-tab-progress.restart-anim {
+  animation: none;
+}
+
 .hero-slider.paused .slider-tab.active .slider-tab-progress {
   animation-play-state: paused;
 }
@@ -1961,6 +1965,10 @@ ol {
   transition: max-height 300ms var(--ease);
 }
 
+.faq-item.open .faq-answer {
+  max-height: 520px;
+}
+
 .faq-answer-inner {
   padding: 0 22px 20px;
   font-size: 0.91rem;
@@ -2298,6 +2306,102 @@ ol {
   background: #ecfdf5;
   color: #065f46;
   border: 1px solid #a7f3d0;
+}
+
+.form-status.error {
+  display: block;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.form-status.loading {
+  display: block;
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+.calc-cta-wrap {
+  margin-top: 18px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.faq-cta-wrap {
+  margin-top: 26px;
+}
+
+.blog-hero-subtitle {
+  max-width: 680px;
+}
+
+.footer-bottom-compact {
+  padding-top: 0;
+}
+
+/* Custom 404 Page */
+.error-page-section {
+  min-height: calc(100vh - 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 24px 80px;
+  text-align: center;
+}
+
+.error-page-card {
+  max-width: 540px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.error-page-code {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.error-page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.error-page-desc {
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  line-height: 1.65;
+}
+
+.error-page-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 /* ==========================================================================

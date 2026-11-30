@@ -10,8 +10,7 @@
   <link rel="preload" as="image" href="assets/images/logo-dark-bg.png" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -666,8 +665,8 @@
 
           <div>
             <p class="calc-note" id="calcPaybackNote">Tahmini kendini amorti etme süresi: <strong>~4.2 yıl</strong>. Kesin fiyat ve mühendislik raporu ücretsiz keşif sonrası belirlenir.</p>
-            <div style="margin-top: 18px;">
-              <button type="button" class="btn btn-primary" id="calcToFormBtn" style="width: 100%;">Bu Hesaplamayla Net Teklif Al</button>
+            <div class="calc-cta-wrap">
+              <button type="button" class="btn btn-primary btn-full" id="calcToFormBtn">Bu Hesaplamayla Net Teklif Al</button>
             </div>
           </div>
         </div>
@@ -839,7 +838,7 @@
           <span class="eyebrow">Sıkça Sorulan Sorular</span>
           <h2 class="section-title">Güneş Enerjisine Geçerken Merak Edilenler</h2>
           <p class="section-subtitle">Kurulum izinlerinden amortisman süresine, akü seçiminden garanti kapsamına kadar en sık aldığımız soruları yanıtladık.</p>
-          <div style="margin-top: 26px;">
+          <div class="faq-cta-wrap">
             <a href="#iletisim" class="btn btn-dark">Başka Bir Sorunuz mu Var?</a>
           </div>
         </div>
@@ -850,7 +849,7 @@
               <span>Villa çatısına güneş paneli kurmak için izin gerekiyor mu?</span>
               <span class="faq-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
             </button>
-            <div class="faq-answer" style="max-height: 220px;">
+            <div class="faq-answer">
               <div class="faq-answer-inner">Şebekeye bağlı (On-Grid) mahsuplaşmalı sistemlerde dağıtım şirketi çağrı mektubu ve proje onay süreçleri uygulanır; tüm resmî evrak ve başvuru süreçlerini Yaman Solar Enerji mühendislerimiz sizin adınıza yürütür. Şebekeden bağımsız (Off-Grid) sistemlerde ise elektrik dağıtım başvurusu gerekmeden hızlıca kurulum yapılabilir.</div>
             </div>
           </div>
@@ -1042,23 +1041,27 @@
           <h3>Ücretsiz Keşif &amp; Teklif Formu</h3>
           <p>Sistem türünü seçin, mühendislik ekibimiz projenize özel net teklif hazırlasın.</p>
 
-          <form id="quoteForm" novalidate>
+          <form id="quoteForm" action="/api/quote" method="post" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="fWebsite">Web Sitesi</label>
+              <input type="text" id="fWebsite" name="website" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="form-grid">
               <div class="form-field">
                 <label for="fName">Ad Soyad *</label>
-                <input type="text" id="fName" name="name" placeholder="Örn. Ahmet Yılmaz" required />
+                <input type="text" id="fName" name="name" placeholder="Örn. Ahmet Yılmaz" autocomplete="name" minlength="2" maxlength="100" required />
               </div>
               <div class="form-field">
                 <label for="fPhone">Telefon Numarası *</label>
-                <input type="tel" id="fPhone" name="phone" placeholder="05XX XXX XX XX" required />
+                <input type="tel" id="fPhone" name="phone" placeholder="05XX XXX XX XX" autocomplete="tel" minlength="10" maxlength="20" required />
               </div>
               <div class="form-field">
                 <label for="fEmail">E-Posta</label>
-                <input type="email" id="fEmail" name="email" placeholder="ornek@eposta.com" />
+                <input type="email" id="fEmail" name="email" placeholder="ornek@eposta.com" autocomplete="email" maxlength="120" />
               </div>
               <div class="form-field">
                 <label for="fCity">İl / İlçe *</label>
-                <input type="text" id="fCity" name="city" placeholder="Örn. Urla / İzmir" required />
+                <input type="text" id="fCity" name="city" placeholder="Örn. Urla / İzmir" autocomplete="address-level2" minlength="2" maxlength="100" required />
               </div>
               <div class="form-field full">
                 <label for="fService">Hizmet / Sistem Türü *</label>
@@ -1074,13 +1077,13 @@
               </div>
               <div class="form-field full">
                 <label for="fMessage">Proje Detayları / Notunuz</label>
-                <textarea id="fMessage" name="message" placeholder="Aylık elektrik faturanız, çatı/arazi durumu veya kullanacağınız cihazlar hakkında kısa bilgi yazabilirsiniz..."></textarea>
+                <textarea id="fMessage" name="message" maxlength="1500" placeholder="Aylık elektrik faturanız, çatı/arazi durumu veya kullanacağınız cihazlar hakkında kısa bilgi yazabilirsiniz..."></textarea>
               </div>
             </div>
 
             <div class="form-submit-row">
               <span class="form-privacy">Bilgileriniz yalnızca teklif ve keşif iletişimi için kullanılır, üçüncü taraflarla paylaşılmaz.</span>
-              <button type="submit" class="btn btn-primary">Ücretsiz Teklif Talep Et</button>
+              <button type="submit" class="btn btn-primary" id="quoteSubmitBtn">Ücretsiz Teklif Talep Et</button>
             </div>
             <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
           </form>

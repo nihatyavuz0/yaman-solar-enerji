@@ -1,5 +1,26 @@
+# OS & IDE
 .DS_Store
 Thumbs.db
+
+# Deployment & Dependencies
 .vercel
 node_modules/
 *.log
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+
+# Database Dumps & Backups
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.dump
