@@ -111,16 +111,19 @@
       restartTimer();
     });
 
-    // Touch swipe support
+    // Touch swipe support (ignores vertical page scrolling)
     let touchStartX = 0;
+    let touchStartY = 0;
     heroSlider.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
     }, { passive: true });
 
     heroSlider.addEventListener('touchend', (e) => {
-      const diff = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(diff) > 45) {
-        goToSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+      const diffX = e.changedTouches[0].clientX - touchStartX;
+      const diffY = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+        goToSlide(diffX < 0 ? currentIndex + 1 : currentIndex - 1);
       }
     }, { passive: true });
 
