@@ -1503,181 +1503,6 @@ ol {
 }
 
 /* ==========================================================================
-   INTERACTIVE SOLAR SAVINGS CALCULATOR
-   ========================================================================== */
-.calculator-box {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  overflow: hidden;
-}
-
-.calc-inputs {
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-}
-
-.calc-group label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 10px;
-}
-
-.calc-value-pill {
-  padding: 4px 11px;
-  border-radius: var(--radius-full);
-  background: var(--accent-soft);
-  color: var(--accent-hover);
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
-.calc-type-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.calc-type-btn {
-  padding: 11px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg-white);
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-align: center;
-  transition: all var(--transition);
-}
-
-.calc-type-btn:hover {
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-}
-
-.calc-type-btn.active {
-  background: var(--text-primary);
-  border-color: var(--text-primary);
-  color: #ffffff;
-}
-
-.range-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 6px;
-  border-radius: 99px;
-  background: var(--bg-subtle);
-  outline: none;
-}
-
-.range-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
-  cursor: pointer;
-}
-
-.range-marks {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  margin-top: 8px;
-}
-
-.calc-select {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: #ffffff;
-  font-size: 0.92rem;
-  font-weight: 500;
-  outline: none;
-}
-
-.calc-select:focus {
-  border-color: var(--accent);
-}
-
-.calc-result {
-  background: var(--bg-dark);
-  color: #ffffff;
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.calc-result-eyebrow {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fbbf24;
-  margin-bottom: 6px;
-}
-
-.calc-result-title {
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.calc-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.calc-metric-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-md);
-  padding: 16px;
-}
-
-.calc-metric-card span {
-  display: block;
-  font-size: 0.76rem;
-  color: var(--text-on-dark-muted);
-  margin-bottom: 6px;
-}
-
-.calc-metric-card strong {
-  font-size: 1.28rem;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-}
-
-.calc-metric-card.highlight strong {
-  color: #fbbf24;
-}
-
-.calc-note {
-  font-size: 0.79rem;
-  color: rgba(203, 213, 225, 0.78);
-  line-height: 1.55;
-}
-
-/* ==========================================================================
    PROJECTS / REFERENCE GALLERY (Filterable)
    ========================================================================== */
 .filter-bar {
@@ -2059,13 +1884,13 @@ ol {
 }
 
 /* ==========================================================================
-   CONTACT, ADDRESS, MAP & QUOTE FORM
+   CONTACT, ADDRESS & MAP
    ========================================================================== */
 .contact-grid {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 36px;
-  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
 }
 
 .contact-info-card {
@@ -2073,8 +1898,10 @@ ol {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 32px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 24px;
 }
 
@@ -2126,10 +1953,12 @@ ol {
 
 .map-card {
   position: relative;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
-  height: 210px;
+  box-shadow: var(--shadow-sm);
+  min-height: 280px;
+  height: 100%;
   background:
     radial-gradient(circle at 52% 48%, rgba(217, 119, 6, 0.14) 0%, rgba(217, 119, 6, 0) 42%),
     linear-gradient(135deg, #f3f6fa 0%, #e9eff7 100%);
@@ -2211,137 +2040,8 @@ ol {
   color: var(--accent-hover);
 }
 
-.contact-form-card {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 36px;
-  box-shadow: var(--shadow-sm);
-}
-
-.contact-form-card h3 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.contact-form-card > p {
-  font-size: 0.91rem;
-  color: var(--text-secondary);
-  margin-bottom: 24px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.form-field.full {
-  grid-column: 1 / -1;
-}
-
-.form-field label {
-  font-size: 0.83rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-  padding: 12px 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: #ffffff;
-  font-size: 0.92rem;
-  outline: none;
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.form-field textarea {
-  min-height: 112px;
-  resize: vertical;
-}
-
-.form-submit-row {
-  margin-top: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.form-privacy {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  max-width: 280px;
-}
-
-.form-status {
-  margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  font-size: 0.89rem;
-  font-weight: 600;
-  display: none;
-}
-
-.form-status.success {
-  display: block;
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
-}
-
-.form-status.error {
-  display: block;
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
-}
-
-.form-status.loading {
-  display: block;
-  background: #eff6ff;
-  color: #1e40af;
-  border: 1px solid #bfdbfe;
-}
-
-.hp-field {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
 body.no-scroll {
   overflow: hidden;
-}
-
-.calc-cta-wrap {
-  margin-top: 18px;
-}
-
-.btn-full {
-  width: 100%;
 }
 
 .faq-cta-wrap {
@@ -2693,7 +2393,6 @@ body.no-scroll {
   .mobile-toggle {
     display: inline-flex;
   }
-  .calculator-box,
   .about-grid,
   .faq-layout,
   .contact-grid {
@@ -2745,10 +2444,8 @@ body.no-scroll {
   .projects-grid,
   .blog-grid,
   .process-grid,
-  .form-grid,
   .footer-grid,
   .about-features,
-  .calc-type-grid,
   .slide-service-list,
   .slide-areas-grid {
     grid-template-columns: 1fr;
@@ -2768,10 +2465,7 @@ body.no-scroll {
   .slider-tab-title {
     font-size: 0.78rem;
   }
-  .calc-inputs,
-  .calc-result,
-  .contact-info-card,
-  .contact-form-card {
+  .contact-info-card {
     padding: 24px;
   }
   .about-stat-badge {

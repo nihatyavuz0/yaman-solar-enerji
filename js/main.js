@@ -1,6 +1,6 @@
 /* ==========================================================================
    Yaman Solar Enerji — Interactive Frontend Logic
-   Slider, sticky header, calculator, project filter, FAQ, modals & quote form
+   Slider, sticky header, project filter, FAQ & modals
    Hardened: zero innerHTML, zero inline style mutations (strict CSP ready)
    ========================================================================== */
 
@@ -128,119 +128,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Interactive Solar Savings & System Calculator
-     ------------------------------------------------------------------------ */
-  const billRange = document.getElementById('billRange');
-  const billDisplay = document.getElementById('billDisplay');
-  const billLabelText = document.getElementById('billLabelText');
-  const regionSelect = document.getElementById('regionSelect');
-  const calcTypeBtns = document.querySelectorAll('.calc-type-btn');
-  const calcSystemTitle = document.getElementById('calcSystemTitle');
-  const resPower = document.getElementById('resPower');
-  const resPanels = document.getElementById('resPanels');
-  const resProd = document.getElementById('resProd');
-  const resSavings = document.getElementById('resSavings');
-  const calcPaybackNote = document.getElementById('calcPaybackNote');
-  const calcToFormBtn = document.getElementById('calcToFormBtn');
-
-  let activeCalcType = 'villa';
-  let activeCalcMult = 1;
-  let lastCalcSummary = '';
-
-  const typeMeta = {
-    villa: {
-      title: 'Villa / Konut İçin Önerilen Sistem',
-      label: 'Aylık Ortalama Elektrik Faturanız',
-      serviceValue: 'Villa Çatı GES',
-      unitPrice: 4.35,
-      paybackBase: 4.2,
-    },
-    bagevi: {
-      title: 'Bağ Evi (Off-Grid) Önerilen Paket',
-      label: 'Aylık Hedeflenen Enerji Karşılığı',
-      serviceValue: 'Bağ Evi (Off-Grid)',
-      unitPrice: 4.35,
-      paybackBase: 4.6,
-    },
-    tarimsal: {
-      title: 'Tarımsal Sulama İçin Solar Sistem',
-      label: 'Aylık Ortalama Mazot / Enerji Gideri',
-      serviceValue: 'Tarımsal Sulama Sistemi',
-      unitPrice: 5.1,
-      paybackBase: 2.3,
-    },
-  };
-
-  function formatTR(num) {
-    return Math.round(num).toLocaleString('tr-TR');
-  }
-
-  function updateCalculator() {
-    if (!billRange || !regionSelect) return;
-    const monthlyBill = parseFloat(billRange.value);
-    const annualYieldPerKw = parseFloat(regionSelect.value);
-    const meta = typeMeta[activeCalcType];
-    if (!meta || Number.isNaN(monthlyBill) || Number.isNaN(annualYieldPerKw) || annualYieldPerKw <= 0) {
-      return;
-    }
-
-    billDisplay.textContent = `${formatTR(monthlyBill)} ₺`;
-    billLabelText.textContent = meta.label;
-    calcSystemTitle.textContent = meta.title;
-
-    const annualKwhNeed = ((monthlyBill / meta.unitPrice) * 12) * activeCalcMult;
-    const rawKw = Math.max(3.3, annualKwhNeed / annualYieldPerKw);
-    const panelCount = Math.max(6, Math.ceil((rawKw * 1000) / 550));
-    const exactKw = (panelCount * 0.55);
-    const annualProduction = exactKw * annualYieldPerKw;
-    const annualSavings = monthlyBill * 12 * 0.92;
-    const payback = Math.max(1.8, (meta.paybackBase * (1450 / annualYieldPerKw))).toFixed(1);
-
-    resPower.textContent = `${exactKw.toFixed(1)} kWp`;
-    resPanels.textContent = `${panelCount} Adet`;
-    resProd.textContent = `${formatTR(annualProduction)} kWh`;
-    resSavings.textContent = `${formatTR(annualSavings)} ₺`;
-
-    const strongEl = document.createElement('strong');
-    strongEl.textContent = `~${payback} yıl`;
-    calcPaybackNote.replaceChildren(
-      document.createTextNode('Tahmini kendini amorti etme süresi: '),
-      strongEl,
-      document.createTextNode('. Kesin fiyat ve mühendislik raporu ücretsiz keşif sonrası belirlenir.')
-    );
-
-    lastCalcSummary = `Hesaplayıcı Özeti — ${meta.title}: ${exactKw.toFixed(1)} kWp (${panelCount} adet 550W panel), aylık gider: ${formatTR(monthlyBill)} TL, tahmini yıllık üretim: ${formatTR(annualProduction)} kWh.`;
-  }
-
-  if (billRange) {
-    billRange.addEventListener('input', updateCalculator);
-    regionSelect.addEventListener('change', updateCalculator);
-    calcTypeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (!Object.prototype.hasOwnProperty.call(typeMeta, btn.dataset.type)) return;
-        calcTypeBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCalcType = btn.dataset.type;
-        activeCalcMult = parseFloat(btn.dataset.mult) || 1;
-        updateCalculator();
-      });
-    });
-    updateCalculator();
-  }
-
-  if (calcToFormBtn) {
-    calcToFormBtn.addEventListener('click', () => {
-      const fService = document.getElementById('fService');
-      const fMessage = document.getElementById('fMessage');
-      if (fService) fService.value = typeMeta[activeCalcType].serviceValue;
-      if (fMessage) fMessage.value = lastCalcSummary;
-      const contactSec = document.getElementById('iletisim');
-      if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Project Gallery Filter
+     4. Project Gallery Filter
      ------------------------------------------------------------------------ */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
@@ -259,7 +147,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. FAQ Accordion (Pure CSS height transition — no inline style mutation)
+     5. FAQ Accordion (Pure CSS height transition — no inline style mutation)
      ------------------------------------------------------------------------ */
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach((item) => {
@@ -282,25 +170,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. Service Pre-fill Buttons -> Contact Form
-     ------------------------------------------------------------------------ */
-  document.querySelectorAll('[data-prefill]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const service = el.dataset.prefill;
-      const fService = document.getElementById('fService');
-      if (fService && service) {
-        for (const opt of fService.options) {
-          if (opt.value === service) {
-            fService.value = service;
-            break;
-          }
-        }
-      }
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     8. Shared Modal (Structured Safe DOM Rendering — Zero innerHTML)
+     6. Shared Modal (Structured Safe DOM Rendering — Zero innerHTML)
      ------------------------------------------------------------------------ */
   const modal = document.getElementById('contentModal');
   const modalTitle = document.getElementById('modalTitle');
@@ -565,88 +435,4 @@
       setDrawerOpen(false);
     }
   });
-
-  /* ------------------------------------------------------------------------
-     9. Free Quote Form Validation & Server-Side Submission (/api/quote)
-     ------------------------------------------------------------------------ */
-  const quoteForm = document.getElementById('quoteForm');
-  const formStatus = document.getElementById('formStatus');
-  const quoteSubmitBtn = document.getElementById('quoteSubmitBtn');
-
-  function setFormStatus(type, message) {
-    if (!formStatus) return;
-    formStatus.className = `form-status ${type}`;
-    formStatus.textContent = message;
-  }
-
-  if (quoteForm && formStatus) {
-    quoteForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const payload = {
-        name: (document.getElementById('fName')?.value || '').trim(),
-        phone: (document.getElementById('fPhone')?.value || '').trim(),
-        email: (document.getElementById('fEmail')?.value || '').trim(),
-        city: (document.getElementById('fCity')?.value || '').trim(),
-        service: (document.getElementById('fService')?.value || '').trim(),
-        message: (document.getElementById('fMessage')?.value || '').trim(),
-        website: (document.getElementById('fWebsite')?.value || '').trim(),
-      };
-
-      const digitsOnly = payload.phone.replace(/\D/g, '');
-
-      if (payload.name.length < 2 || payload.city.length < 2 || digitsOnly.length < 10) {
-        setFormStatus('error', 'Lütfen ad soyad, geçerli telefon numarası ve il/ilçe alanlarını eksiksiz doldurun.');
-        return;
-      }
-
-      if (payload.email && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(payload.email)) {
-        setFormStatus('error', 'Lütfen geçerli bir e-posta adresi girin.');
-        return;
-      }
-
-      if (quoteSubmitBtn) quoteSubmitBtn.disabled = true;
-      setFormStatus('loading', 'Talebiniz güvenli biçimde doğrulanıyor ve iletiliyor...');
-
-      try {
-        const response = await fetch('/api/quote', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify(payload),
-        });
-
-        let result = null;
-        try {
-          result = await response.json();
-        } catch {
-          result = null;
-        }
-
-        if (response.ok && result && result.ok) {
-          setFormStatus('success', result.message);
-          quoteForm.reset();
-        } else if (response.status === 429) {
-          setFormStatus(
-            'error',
-            (result && result.error) || 'Çok fazla istek gönderdiniz. Lütfen bir süre sonra tekrar deneyin.'
-          );
-        } else {
-          setFormStatus(
-            'error',
-            (result && result.error) || 'Talebiniz işlenemedi. Lütfen bilgilerinizi kontrol edip tekrar deneyin.'
-          );
-        }
-      } catch {
-        setFormStatus(
-          'error',
-          'Sunucuya ulaşılamadı. Lütfen internet bağlantınızı kontrol edin veya 0539 578 00 34 numarasından bize ulaşın.'
-        );
-      } finally {
-        if (quoteSubmitBtn) quoteSubmitBtn.disabled = false;
-      }
-    });
-  }
 })();

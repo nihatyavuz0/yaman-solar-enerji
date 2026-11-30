@@ -5,9 +5,8 @@
 ## Özellikler
 - Üst iletişim çubuğu (telefon, e-posta, sosyal medya bağlantıları) ve menüyle bütünleşik 3'lü profesyonel slider
 - Villa, Bağ Evi, Karavan, Tekne, Tarımsal Sulama ve Araç Şarj İstasyonu uygulama çözümleri
-- İnteraktif Güneş Enerjisi Sistem & Tasarruf Hesaplayıcı
 - Kategori filtreli referans projeler galerisi, 4 adımlı montaj süreci, hakkımızda ve SSS
-- Ayrı Blog & Bilgi Merkezi sayfası (`blog.html`) ve ücretsiz keşif/teklif formu
+- Ayrı Blog & Bilgi Merkezi sayfası (`blog.html`) ve doğrudan iletişim / harita bölümü
 
 ## İletişim
 - **Adres:** Ahmet Vefik Paşa, Aktaş Sk. No:9/A, 16450 Kestel / Bursa

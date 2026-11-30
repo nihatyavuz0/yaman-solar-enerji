@@ -37,12 +37,7 @@
         {
           "key": "Cross-Origin-Resource-Policy",
           "value": "same-origin"
-        }
-      ]
-    },
-    {
-      "source": "/((?!api/).*)",
-      "headers": [
+        },
         {
           "key": "Access-Control-Allow-Origin",
           "value": "https://yaman-solar-enerji.vercel.app"
