@@ -313,6 +313,7 @@ ol {
   gap: 7px;
   font-weight: 500;
   opacity: 0.94;
+  white-space: nowrap;
 }
 
 .top-contact-link:hover {
@@ -2390,12 +2391,16 @@ body.no-scroll {
 }
 
 @media (max-width: 920px) {
+  .nav-inner > nav,
   .nav-menu,
   .nav-actions .btn {
     display: none;
   }
   .nav-inner {
-    grid-template-columns: 1fr auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
   .mobile-toggle {
     display: inline-flex;
@@ -2463,6 +2468,13 @@ body.no-scroll {
   }
   .top-contact {
     gap: 10px;
+  }
+  .top-social {
+    gap: 3px;
+  }
+  .social-link {
+    width: 26px;
+    height: 26px;
   }
   .top-contact-mail {
     display: none;
